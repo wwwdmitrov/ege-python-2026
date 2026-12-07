@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Задание 8. Перебор слов, чисел и номеров — ЕГЭ-2026, информатика</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<h1>ЕГЭ-2026: задания, решаемые кодом</h1>
+<p>11 шаблонов для 11 класса · Python 3 · открыть и запустить можно прямо в браузере</p>
+</div></header>
+<nav class="main"><div class="wrap"><a href="index.html">Главная</a><a href="task02.html">№ 2</a><a href="task05.html">№ 5</a><a href="task08.html" class='active'>№ 8</a><a href="task13.html">№ 13</a><a href="task14.html">№ 14</a><a href="task15.html">№ 15</a><a href="task16.html">№ 16</a><a href="task17.html">№ 17</a><a href="task19_21.html">№ 19–21</a><a href="task23.html">№ 23</a><a href="task25.html">№ 25</a></div></nav>
+<main><h2 style="margin-top:0">Задание 8. Перебор слов, чисел и номеров</h2>
+<p class="small">Три经典-типа: посчитать слова, посчитать числа, найти номер слова в списке.</p>
+<h2>Идея</h2>
+<ul><li>Слова: вложенные циклы по буквам алфавита.</li><li>Числа: первая цифра не 0 — обязательная проверка <code>s[0] != '0'</code>.</li><li>Номер слова: счётчик увеличивается <b>для каждого</b> слова, а условие проверяется при уже увеличенном счётчике.</li></ul>
+<div class="warn">Буквы в списке идут в <b>алфавитном порядке</b> — он не всегда совпадает с порядком в условии. И следите, чтобы количество букв в списке совпадало с условием.</div>
+<h2>Шаблон</h2>
+<div class="codebox"><button class="copy" onclick="copyCode(this)">Копировать</button><pre><code># Задание 8. Перебор слов / чисел / номер в списке
+
+# А) Сколько трёхбуквенных слов из алфавита РАЗГ начинаются с Р, З или Г
+alf = &#x27;РАЗГ&#x27;
+cnt = 0
+for a in alf:
+    for b in alf:
+        for c in alf:
+            if a in &#x27;РЗГ&#x27;:
+                cnt += 1
+print(cnt)
+
+# Б) Сколько трёхзначных чисел из цифр 01234567, первая не 0, ровно две «7»
+cnt = 0
+for a in &#x27;01234567&#x27;:
+    for b in &#x27;01234567&#x27;:
+        for c in &#x27;01234567&#x27;:
+            s = a + b + c
+            if s[0] != &#x27;0&#x27; and s.count(&#x27;7&#x27;) == 2:
+                cnt += 1
+print(cnt)
+
+# В) Номер слова в списке (слова в алфавитном порядке!)
+# alf — последовательность ИЗ УСЛОВИЯ, а не из условия про буквы
+alf = &#x27;АГДИЛНРЯ&#x27;
+cnt = 0
+for a in alf:
+    for b in alf:
+        for c in alf:
+            for d in alf:
+                for e in alf:
+                    for f in alf:
+                        w = a + b + c + d + e + f
+                        cnt += 1
+                        if w[0] != &#x27;Я&#x27; and w.count(&#x27;Д&#x27;) == 3 and cnt % 2 == 0:
+                            print(cnt, w)</code></pre></div>
+<a class="colab" data-colab="task08.py" href="#">Открыть в Colab</a><a class="download" href="templates/task08.py" download>Скачать .py</a></main>
+<footer>Шаблоны исправлены · загрузите файл <code>17.txt</code> рядом со скриптом</footer>
+<script>
+function copyCode(btn){
+  const code = btn.parentElement.querySelector('code').innerText;
+  navigator.clipboard.writeText(code).then(()=>{
+    const old = btn.innerText; btn.innerText = 'Скопировано ✓';
+    setTimeout(()=>btn.innerText = old, 1200);
+  });
+}
+const isLocal = location.protocol === 'file:' ||
+  ['', 'localhost', '127.0.0.1'].includes(location.hostname);
+document.querySelectorAll('a[data-colab]').forEach(a=>{
+  if (isLocal) {
+    a.classList.add('disabled');
+    a.removeAttribute('href');
+    a.title = 'Ссылка появится после публикации сайта на GitHub Pages';
+    a.textContent = 'Colab — после загрузки на GitHub';
+    a.addEventListener('click', e => e.preventDefault());
+    return;
+  }
+  const parts = location.pathname.split('/').filter(Boolean);
+  const user = location.hostname.split('.')[0];
+  const repo = parts[0] || 'ege-python-2026';
+  a.href = 'https://colab.research.google.com/github/' + user + '/' + repo +
+           '/blob/main/templates/' + a.dataset.colab;
+});
+</script>
+</body>
+</html>

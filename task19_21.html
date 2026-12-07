@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Задания 19–21. Игры и выигрышные стратегии — ЕГЭ-2026, информатика</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<h1>ЕГЭ-2026: задания, решаемые кодом</h1>
+<p>11 шаблонов для 11 класса · Python 3 · открыть и запустить можно прямо в браузере</p>
+</div></header>
+<nav class="main"><div class="wrap"><a href="index.html">Главная</a><a href="task02.html">№ 2</a><a href="task05.html">№ 5</a><a href="task08.html">№ 8</a><a href="task13.html">№ 13</a><a href="task14.html">№ 14</a><a href="task15.html">№ 15</a><a href="task16.html">№ 16</a><a href="task17.html">№ 17</a><a href="task19_21.html" class='active'>№ 19–21</a><a href="task23.html">№ 23</a><a href="task25.html">№ 25</a></div></nav>
+<main><h2 style="margin-top:0">Задания 19–21. Игры и выигрышные стратегии</h2>
+<p class="small">Один рекурсивный шаблон на все три задания.</p>
+<h2>Идея</h2>
+<p>Функция <code>f(s, m)</code>: <code>s</code> — позиция, <code>m</code> — сколько ходов осталось разыграть. Если игра закончилась при чётном <code>m</code>, выиграл первый игрок. Для хода первого игрока берём <code>any(h)</code>, для хода второго — <code>all(h)</code>.</p>
+<ul><li>19: <code>f(s, 2)</code> — Петя выиграет вторым ходом;</li><li>20: <code>not f(s, 1) and f(s, 3)</code>;</li><li>21: <code>not f(s, 2) and f(s, 4)</code>.</li></ul>
+<div class="warn">В исходном файле во второй игре было <code>return any(h)</code> без проверки чётности — это давало неверный ответ. Исправлено на <code>any(h) if m % 2 else all(h)</code>. Также добавлен <code>@lru_cache</code>.</div>
+<h2>Шаблон</h2>
+<div class="codebox"><button class="copy" onclick="copyCode(this)">Копировать</button><pre><code># Задания 19–21. Игры с выигрышной стратегией
+# Шаблон: m — число ходов вперёд; чётное m =&gt; ход делал первый игрок
+
+# --- Игра 1: одна куча, убрать 3 / убрать 7 / разделить на 4 ---
+def f(s, m):
+    if s &lt;= 15:
+        return m % 2 == 0
+    if m == 0:
+        return False
+    h = [f(s - 3, m - 1), f(s - 7, m - 1), f(s // 4, m - 1)]
+    return any(h) if m % 2 else all(h)
+
+for s in range(16, 5001):
+    if f(s, 2):                          # задание 19
+        print(&#x27;19:&#x27;, s)
+for s in range(16, 5001):
+    if not f(s, 1) and f(s, 3):          # задание 20
+        print(&#x27;20:&#x27;, s)
+for s in range(16, 5001):
+    if not f(s, 2) and f(s, 4):          # задание 21
+        print(&#x27;21:&#x27;, s)
+
+# --- Игра 2: две кучи, +1 или удвоить; цель &gt;= 171 ---
+from functools import lru_cache
+
+@lru_cache(None)
+def g(s1, s2, m):
+    if s1 + s2 &gt;= 171:
+        return m % 2 == 0
+    if m == 0:
+        return False
+    h = [g(s1 + 1, s2, m - 1), g(s1, s2 + 1, m - 1),
+         g(s1 * 2, s2, m - 1), g(s1, s2 * 2, m - 1)]
+    return any(h) if m % 2 else all(h)
+
+for s2 in range(1, 146):
+    if not g(25, s2, 2) and g(25, s2, 4):   # задание 21
+        print(&#x27;21, две кучи:&#x27;, s2)</code></pre></div>
+<a class="colab" data-colab="task19_21.py" href="#">Открыть в Colab</a><a class="download" href="templates/task19_21.py" download>Скачать .py</a></main>
+<footer>Шаблоны исправлены · загрузите файл <code>17.txt</code> рядом со скриптом</footer>
+<script>
+function copyCode(btn){
+  const code = btn.parentElement.querySelector('code').innerText;
+  navigator.clipboard.writeText(code).then(()=>{
+    const old = btn.innerText; btn.innerText = 'Скопировано ✓';
+    setTimeout(()=>btn.innerText = old, 1200);
+  });
+}
+const isLocal = location.protocol === 'file:' ||
+  ['', 'localhost', '127.0.0.1'].includes(location.hostname);
+document.querySelectorAll('a[data-colab]').forEach(a=>{
+  if (isLocal) {
+    a.classList.add('disabled');
+    a.removeAttribute('href');
+    a.title = 'Ссылка появится после публикации сайта на GitHub Pages';
+    a.textContent = 'Colab — после загрузки на GitHub';
+    a.addEventListener('click', e => e.preventDefault());
+    return;
+  }
+  const parts = location.pathname.split('/').filter(Boolean);
+  const user = location.hostname.split('.')[0];
+  const repo = parts[0] || 'ege-python-2026';
+  a.href = 'https://colab.research.google.com/github/' + user + '/' + repo +
+           '/blob/main/templates/' + a.dataset.colab;
+});
+</script>
+</body>
+</html>

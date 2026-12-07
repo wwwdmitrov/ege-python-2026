@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Задание 16. Рекурсивная функция — ЕГЭ-2026, информатика</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<h1>ЕГЭ-2026: задания, решаемые кодом</h1>
+<p>11 шаблонов для 11 класса · Python 3 · открыть и запустить можно прямо в браузере</p>
+</div></header>
+<nav class="main"><div class="wrap"><a href="index.html">Главная</a><a href="task02.html">№ 2</a><a href="task05.html">№ 5</a><a href="task08.html">№ 8</a><a href="task13.html">№ 13</a><a href="task14.html">№ 14</a><a href="task15.html">№ 15</a><a href="task16.html" class='active'>№ 16</a><a href="task17.html">№ 17</a><a href="task19_21.html">№ 19–21</a><a href="task23.html">№ 23</a><a href="task25.html">№ 25</a></div></nav>
+<main><h2 style="margin-top:0">Задание 16. Рекурсивная функция</h2>
+<p class="small">Глубина рекурсии, кэширование и способ через список.</p>
+<h2>Идея</h2>
+<p>Самый надёжный способ — <b>динамика через список</b>: <code>a[n] = (n+3)*a[n-2]</code>. Если всё же рекурсия: <code>setrecursionlimit</code> и <code>@lru_cache(None)</code> прямо перед функцией.</p>
+<div class="warn">Две ошибки в исходном файле: <code>/</code> на огромных числах даёт <code>OverflowError</code> — нужен <code>//</code>; без кэша число вызовов растёт экспоненциально и программа «виснет».</div>
+<h2>Шаблон</h2>
+<div class="codebox"><button class="copy" onclick="copyCode(this)">Копировать</button><pre><code># Задание 16. Рекурсия
+# Способ 1 (рекомендую): список, без рекурсии
+a = [0] * 2029
+a[1] = a[2] = a[3] = 1
+for n in range(4, 2029):
+    a[n] = (n + 3) * a[n - 2]
+print(a[2028] // a[2024])   # НЕ &#x27;/&#x27; — на огромных числах OverflowError
+
+# Способ 2: рекурсия с кэшем
+from functools import lru_cache
+from sys import setrecursionlimit
+setrecursionlimit(3000)
+
+@lru_cache(None)          # прямо перед функцией!
+def f(n):
+    if n &lt;= 3:
+        return 1
+    return (n + 3) * f(n - 2)
+
+print(f(2028) // f(2024))</code></pre></div>
+<a class="colab" data-colab="task16.py" href="#">Открыть в Colab</a><a class="download" href="templates/task16.py" download>Скачать .py</a></main>
+<footer>Шаблоны исправлены · загрузите файл <code>17.txt</code> рядом со скриптом</footer>
+<script>
+function copyCode(btn){
+  const code = btn.parentElement.querySelector('code').innerText;
+  navigator.clipboard.writeText(code).then(()=>{
+    const old = btn.innerText; btn.innerText = 'Скопировано ✓';
+    setTimeout(()=>btn.innerText = old, 1200);
+  });
+}
+const isLocal = location.protocol === 'file:' ||
+  ['', 'localhost', '127.0.0.1'].includes(location.hostname);
+document.querySelectorAll('a[data-colab]').forEach(a=>{
+  if (isLocal) {
+    a.classList.add('disabled');
+    a.removeAttribute('href');
+    a.title = 'Ссылка появится после публикации сайта на GitHub Pages';
+    a.textContent = 'Colab — после загрузки на GitHub';
+    a.addEventListener('click', e => e.preventDefault());
+    return;
+  }
+  const parts = location.pathname.split('/').filter(Boolean);
+  const user = location.hostname.split('.')[0];
+  const repo = parts[0] || 'ege-python-2026';
+  a.href = 'https://colab.research.google.com/github/' + user + '/' + repo +
+           '/blob/main/templates/' + a.dataset.colab;
+});
+</script>
+</body>
+</html>

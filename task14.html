@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Задание 14. Неизвестная цифра в 17-ричной системе — ЕГЭ-2026, информатика</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<h1>ЕГЭ-2026: задания, решаемые кодом</h1>
+<p>11 шаблонов для 11 класса · Python 3 · открыть и запустить можно прямо в браузере</p>
+</div></header>
+<nav class="main"><div class="wrap"><a href="index.html">Главная</a><a href="task02.html">№ 2</a><a href="task05.html">№ 5</a><a href="task08.html">№ 8</a><a href="task13.html">№ 13</a><a href="task14.html" class='active'>№ 14</a><a href="task15.html">№ 15</a><a href="task16.html">№ 16</a><a href="task17.html">№ 17</a><a href="task19_21.html">№ 19–21</a><a href="task23.html">№ 23</a><a href="task25.html">№ 25</a></div></nav>
+<main><h2 style="margin-top:0">Задание 14. Неизвестная цифра в 17-ричной системе</h2>
+<p class="small">Перебор цифры x от 0 до 16 и проверка кратности.</p>
+<h2>Идея</h2>
+<p>Записываем число многочленом по степеням 17, перебираем <code>x in range(17)</code>, проверяем <code>%(16) == 0</code> и выводим частное.</p>
+<div class="warn">В ответе — <b>частное</b>, а не x. Если просят наибольший x — уберите <code>break</code> и выведите последнее найденное частное.</div>
+<h2>Шаблон</h2>
+<div class="codebox"><button class="copy" onclick="copyCode(this)">Копировать</button><pre><code># Задание 14. Неизвестная цифра в 17-ричной системе
+# Наименьшее x, при котором сумма кратно 16; вывести частное
+for x in range(17):
+    n1 = (1*17**7 + 2*17**6 + 3*17**5 + 4*17**4 +
+          6*17**3 + x*17**2 + 1*17 + 7)
+    n2 = 7*17**4 + x*17**3 + 1*17**2 + 7*17 + 1
+    if (n1 + n2) % 16 == 0:
+        print(x, (n1 + n2) // 16)
+# Если просят НАИБОЛЬШEEE x — выводите последнюю строку</code></pre></div>
+<a class="colab" data-colab="task14.py" href="#">Открыть в Colab</a><a class="download" href="templates/task14.py" download>Скачать .py</a></main>
+<footer>Шаблоны исправлены · загрузите файл <code>17.txt</code> рядом со скриптом</footer>
+<script>
+function copyCode(btn){
+  const code = btn.parentElement.querySelector('code').innerText;
+  navigator.clipboard.writeText(code).then(()=>{
+    const old = btn.innerText; btn.innerText = 'Скопировано ✓';
+    setTimeout(()=>btn.innerText = old, 1200);
+  });
+}
+const isLocal = location.protocol === 'file:' ||
+  ['', 'localhost', '127.0.0.1'].includes(location.hostname);
+document.querySelectorAll('a[data-colab]').forEach(a=>{
+  if (isLocal) {
+    a.classList.add('disabled');
+    a.removeAttribute('href');
+    a.title = 'Ссылка появится после публикации сайта на GitHub Pages';
+    a.textContent = 'Colab — после загрузки на GitHub';
+    a.addEventListener('click', e => e.preventDefault());
+    return;
+  }
+  const parts = location.pathname.split('/').filter(Boolean);
+  const user = location.hostname.split('.')[0];
+  const repo = parts[0] || 'ege-python-2026';
+  a.href = 'https://colab.research.google.com/github/' + user + '/' + repo +
+           '/blob/main/templates/' + a.dataset.colab;
+});
+</script>
+</body>
+</html>

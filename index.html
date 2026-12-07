@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Главная — ЕГЭ-2026, информатика</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<h1>ЕГЭ-2026: задания, решаемые кодом</h1>
+<p>11 шаблонов для 11 класса · Python 3 · открыть и запустить можно прямо в браузере</p>
+</div></header>
+<nav class="main"><div class="wrap"><a href="index.html" class='active'>Главная</a><a href="task02.html">№ 2</a><a href="task05.html">№ 5</a><a href="task08.html">№ 8</a><a href="task13.html">№ 13</a><a href="task14.html">№ 14</a><a href="task15.html">№ 15</a><a href="task16.html">№ 16</a><a href="task17.html">№ 17</a><a href="task19_21.html">№ 19–21</a><a href="task23.html">№ 23</a><a href="task25.html">№ 25</a></div></nav>
+<main><div class="card"><h2 style="margin-top:0">Как пользоваться курсом</h2><ol>
+<li>Откройте нужное задание в меню сверху.</li>
+<li>Прочитайте идею и посмотрите типичные ошибки — в шаблонах они исправлены.</li>
+<li>Нажмите <b>«Открыть в Colab»</b>: код откроется в Google Colab, где его можно сразу запускать (установка Python не нужна).</li>
+<li>Или скачайте <b>.py</b> и запустите локально в Python/IDLE.</li>
+<li>Для задания 17 положите рядом с кодом файл <code>17.txt</code>.</li>
+</ol><p class="small">Ссылка Colab строится автоматически из адреса страницы, поэтому после загрузки на GitHub ничего править не нужно.</p></div>
+<h2>Шаблоны по заданиям</h2>
+<div class="grid"><div class="tile"><h3>№ 2 · Задание 2. Логика: какая строка таблицы?</h3><p>Перебор всех сочетаний переменных 0/1 и проверка формулы.</p><p><a href="task02.html">Открыть →</a></p></div><div class="tile"><h3>№ 5 · Задание 5. Системы счисления</h3><p>Перевод в другую систему, приписывание «10», обратный перевод.</p><p><a href="task05.html">Открыть →</a></p></div><div class="tile"><h3>№ 8 · Задание 8. Перебор слов, чисел и номеров</h3><p>Три经典-типа: посчитать слова, посчитать числа, найти номер слова в списке.</p><p><a href="task08.html">Открыть →</a></p></div><div class="tile"><h3>№ 13 · Задание 13. IP-адреса и маски</h3><p>Библиотека ipaddress: сеть, хосты, двоичная запись адреса.</p><p><a href="task13.html">Открыть →</a></p></div><div class="tile"><h3>№ 14 · Задание 14. Неизвестная цифра в 17-ричной системе</h3><p>Перебор цифры x от 0 до 16 и проверка кратности.</p><p><a href="task14.html">Открыть →</a></p></div><div class="tile"><h3>№ 15 · Задание 15. Логика с параметром A</h3><p>Перебор A и поиск пары (x, y), делающей выражение ложным.</p><p><a href="task15.html">Открыть →</a></p></div><div class="tile"><h3>№ 16 · Задание 16. Рекурсивная функция</h3><p>Глубина рекурсии, кэширование и способ через список.</p><p><a href="task16.html">Открыть →</a></p></div><div class="tile"><h3>№ 17 · Задание 17. Тройки чисел в файле</h3><p>Два прохода по файлу: сначала опорное число, затем тройки подряд.</p><p><a href="task17.html">Открыть →</a></p></div><div class="tile"><h3>№ 19–21 · Задания 19–21. Игры и выигрышные стратегии</h3><p>Один рекурсивный шаблон на все три задания.</p><p><a href="task19_21.html">Открыть →</a></p></div><div class="tile"><h3>№ 23 · Задание 23. Исполнитель: число программ</h3><p>Пути в графе состояний с запрещёнными точками.</p><p><a href="task23.html">Открыть →</a></p></div><div class="tile"><h3>№ 25 · Задание 25. fnmatch и делители</h3><p>Поиск чисел по шаблону и разложение на делители.</p><p><a href="task25.html">Открыть →</a></p></div></div>
+<div class="note"><b>Что исправлено</b> относительно исходного файла: задание 17 (пятизначные числа, отрицательные, тройки подряд), задание 23 (IndentationError и кэш), задание 16 (OverflowError вместо целого деления), задание 15 (x и y начинаются с нуля), задание 5 (основание системы счисления), задание 19–21 (проверка чётности хода).</div></main>
+<footer>Шаблоны исправлены · загрузите файл <code>17.txt</code> рядом со скриптом</footer>
+<script>
+function copyCode(btn){
+  const code = btn.parentElement.querySelector('code').innerText;
+  navigator.clipboard.writeText(code).then(()=>{
+    const old = btn.innerText; btn.innerText = 'Скопировано ✓';
+    setTimeout(()=>btn.innerText = old, 1200);
+  });
+}
+const isLocal = location.protocol === 'file:' ||
+  ['', 'localhost', '127.0.0.1'].includes(location.hostname);
+document.querySelectorAll('a[data-colab]').forEach(a=>{
+  if (isLocal) {
+    a.classList.add('disabled');
+    a.removeAttribute('href');
+    a.title = 'Ссылка появится после публикации сайта на GitHub Pages';
+    a.textContent = 'Colab — после загрузки на GitHub';
+    a.addEventListener('click', e => e.preventDefault());
+    return;
+  }
+  const parts = location.pathname.split('/').filter(Boolean);
+  const user = location.hostname.split('.')[0];
+  const repo = parts[0] || 'ege-python-2026';
+  a.href = 'https://colab.research.google.com/github/' + user + '/' + repo +
+           '/blob/main/templates/' + a.dataset.colab;
+});
+</script>
+</body>
+</html>
