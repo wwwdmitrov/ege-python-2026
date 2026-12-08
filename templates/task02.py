@@ -9,4 +9,4 @@ for x in 0, 1:
                 f = x <= y and w or z
                 f1 = x <= (y and w or z)
                 if f1 == 0:          # поменяйте на f1 == 1, если просят истину
-                    print(x, y, w, z)  # переменные, а не f!
+                    print(x, y, w, z)

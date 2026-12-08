@@ -4,7 +4,7 @@ a = [0] * 2029
 a[1] = a[2] = a[3] = 1
 for n in range(4, 2029):
     a[n] = (n + 3) * a[n - 2]
-print(a[2028] // a[2024])   # НЕ '/' — на огромных числах OverflowError
+print(a[2028] // a[2024])
 
 # Способ 2: рекурсия с кэшем
 from functools import lru_cache

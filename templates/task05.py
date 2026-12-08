@@ -18,6 +18,6 @@ def tr(n):
 for n in range(1, 101):
     x = tr(n)
     x = x + '10' if n % 3 == 0 else '10' + x
-    r = int(x, 3)   # ВНИМАНИЕ: сверьте основание с условием задания!
+    r = int(x, 3)
     if r > 100:
         print(n)

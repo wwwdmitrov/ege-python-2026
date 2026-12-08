@@ -4,14 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Задание 13. IP-адреса и маски — ЕГЭ-2026, информатика</title>
+<meta name="description" content="Библиотека ipaddress: сеть, хосты, двоичная запись адреса.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top"><div class="wrap">
 <h1>ЕГЭ-2026: задания, решаемые кодом</h1>
-<p>11 шаблонов для 11 класса · Python 3 · открыть и запустить можно прямо в браузере</p>
+<p>11 шаблонов · задачи основной волны 2023–2026, досрочных волн и апробаций с kompege.ru · автопроверка ответов</p>
 </div></header>
-<nav class="main"><div class="wrap"><a href="index.html">Главная</a><a href="task02.html">№ 2</a><a href="task05.html">№ 5</a><a href="task08.html">№ 8</a><a href="task13.html" class='active'>№ 13</a><a href="task14.html">№ 14</a><a href="task15.html">№ 15</a><a href="task16.html">№ 16</a><a href="task17.html">№ 17</a><a href="task19_21.html">№ 19–21</a><a href="task23.html">№ 23</a><a href="task25.html">№ 25</a></div></nav>
+<nav class="main"><div class="wrap"><a href="index.html">Главная</a><a href="practice.html">Тренажёр</a><a href="task02.html">№ 2</a><a href="task05.html">№ 5</a><a href="task08.html">№ 8</a><a href="task13.html" class='active'>№ 13</a><a href="task14.html">№ 14</a><a href="task15.html">№ 15</a><a href="task16.html">№ 16</a><a href="task17.html">№ 17</a><a href="task19_21.html">№ 19–21</a><a href="task23.html">№ 23</a><a href="task25.html">№ 25</a></div></nav>
 <main><h2 style="margin-top:0">Задание 13. IP-адреса и маски</h2>
 <p class="small">Библиотека ipaddress: сеть, хосты, двоичная запись адреса.</p>
 <h2>Идея</h2>
@@ -39,8 +44,28 @@ print(cnt)
 for m in range(33):
     net = ip_network(f&#x27;224.128.112.142/{m}&#x27;, 0)
     print(net, net.netmask)</code></pre></div>
-<a class="colab" data-colab="task13.py" href="#">Открыть в Colab</a><a class="download" href="templates/task13.py" download>Скачать .py</a></main>
-<footer>Шаблоны исправлены · загрузите файл <code>17.txt</code> рядом со скриптом</footer>
+<a class="colab" data-colab="task13.py" href="#">Открыть в Colab</a><a class="download" href="templates/task13.py" download>Скачать .py</a>
+<h2 id="practice">Практика — решите сами</h2>
+<p class="small">Задачи основной волны 2023–2026, досрочных волн и апробаций с kompege.ru. Введите ответ и нажмите «Проверить» — правильность считается сразу в браузере. Есть подсказка, решение и кнопка «Показать ответ». Прогресс сохраняется в браузере.</p>
+<div class="progress" data-progress="page"><span class="bar"><i></i></span><span class="ptext">Решено 0 из 15</span></div>
+<div class="practice">
+<article class="task" data-id="k31151" data-answer="752" data-type="number"><div class="task-head"><span class="badge">1</span><div class="task-q"><p>В терминологии сетей ТСР/IP маской сети называют двоичное число, которое показывает, какая часть IP-адреса узла сети относится к адресу сети, а какая - к адресу узла в этой сети. Адрес сети получается в результате ирименения поразрядной конъюнкции к заданному адресу узла и его маске. Широковещательным адресом называется специализированный адрес, в котором на месте нулей в маске стоят единицы. Адрес сети и широковещательный адрес не могут быть использованы для адресации сетевых устройств.<br />Сеть задана IP-адресом одного из входящих в неё узлов 185.249.55.138 и сетевой маской 255.255.192.0.<br />Найдите её широковещательный IP-адрес. В ответе укажите сумму числовых значений октетов найденного IP-адреса.<br /><em>Например,</em> если бы найденный адрес был равен 100.20.3.4, то в ответе следовало бы записать: 127.</p><div class="src">Основная волна 19.06.26 · <a href="https://kompege.ru/task?id=31151" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Модуль ipaddress: сеть, маска, число хостов, двоичная запись адреса.</p></details><details class="answer"><summary>Показать ответ</summary><pre>752</pre></details></article>
+<article class="task" data-id="k31120" data-answer="642" data-type="number"><div class="task-head"><span class="badge">2</span><div class="task-q"><p>В терминологии сетей ТСР/IP маской сети называют двоичное число, которое показывает, какая часть IP-адреса узла сети относится к адресу сети, а какая - к адресу узла в этой сети. Адрес сети получается в результате применения поразрядной конъюнкции к заданному адресу узла и его маске. Широковещательным адресом называется специализированный адрес, в котором на месте нулей в маске стоят единицы. Адрес сети и широковещательный адрес не могут быть использованы для адресации сетевых устройств.<br />Сеть задана IP-адресом одного из входящих в неё узлов 189.163.226.71 и сетевой маской 255.255.255.240.<br />Найдите IP-адрес сети. В ответе укажите сумму числовых значений октетов найденного IP-адреса.<br /><em>Например,</em> если бы найденный адрес был равен 100.20.3.4, то в ответе следовало бы записать: 127.</p><div class="src">Основная волна 18.06.26 · <a href="https://kompege.ru/task?id=31120" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Модуль ipaddress: сеть, маска, число хостов, двоичная запись адреса.</p></details><details class="answer"><summary>Показать ответ</summary><pre>642</pre></details></article>
+<article class="task" data-id="k29966" data-answer="146191255254" data-type="number"><div class="task-head"><span class="badge">3</span><div class="task-q"><p>В терминологии сетей ТСР/IP маской сети называют двоичное число, которое показывает, какая часть IP-адреса узла сети относится к адресу сети, а какая - к адресу узла в этой сети. Адрес сети получается в результате применения поразрядной конъюнкции к заданному адресу узла и его маске.<br />Широковещательным адресом называется специализированный адрес, в котором на месте нулей в маске стоят единицы. Адрес сети и широковещательный адрес не могут быть использованы для адресации сетевых устройств.<br />Сеть задана IP-адресом одного из входящих в неё узлов 146.180.173.153 и сетевой маской 255.192.0.0. Найдите наибольший в данной сети IP-адрес, который может быть назначен компьютеру. В ответе укажите найденный IP-адрес без разделителей.<br />Например, если бы найденный адрес был равен 111.22.3.44, то в ответе следовало бы записать: 11122344.</p><div class="src">Апробация 14.05.26 · <a href="https://kompege.ru/task?id=29966" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Модуль ipaddress: сеть, маска, число хостов, двоичная запись адреса.</p></details><details class="answer"><summary>Показать ответ</summary><pre>146191255254</pre></details></article>
+<article class="task" data-id="k27625" data-answer="4096" data-type="number"><div class="task-head"><span class="badge">4</span><div class="task-q"><p>В терминологии сетей TCP/IP маской сети называют двоичное число, которое показывает, какая часть IP-адреса узла сети относится к адресу сети, а какая - к адресу узла в этой сети. Адрес сети получается в результате применения поразрядной конъюнкции к заданному адресу узла маске сети.<br />Сеть задана IP-адресом 172.16.96.0 и маской сети 255.255.224.0.<br />Сколько в этой сети IP-адресов, для которых количество единиц в их двоичной записи кратно 2?<br />В ответе укажите только число.</p><div class="src">Апробация 04.03.26 · <a href="https://kompege.ru/task?id=27625" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Модуль ipaddress: сеть, маска, число хостов, двоичная запись адреса.</p></details><details class="answer"><summary>Показать ответ</summary><pre>4096</pre></details></article>
+<article class="task" data-id="k27768" data-answer="2048" data-type="number"><div class="task-head"><span class="badge">5</span><div class="task-q"><p>В терминологии сетей TCP/IP маской сети называют двоичное число, которое показывает, какая часть IP-адреса узла сети относится к адресу сети, а какая - к адресу узла в этой сети. Адрес сети получается в результате применения поразрядной конъюнкции к заданному адресу узла маске сети.<br />Сеть задана IP-адресом 172.16.160.0 и маской сети 255.255.240.0.<br />Сколько в этой сети IP-адресов, для которых количество единиц в их двоичной записи кратно 2?<br />В ответе укажите только число.</p><div class="src">Апробация 04.03.26 · <a href="https://kompege.ru/task?id=27768" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Модуль ipaddress: сеть, маска, число хостов, двоичная запись адреса.</p></details><details class="answer"><summary>Показать ответ</summary><pre>2048</pre></details></article>
+<article class="task" data-id="k28759" data-answer="846" data-type="number"><div class="task-head"><span class="badge">6</span><div class="task-q"><p>В терминологии сетей TCP/IP маской сети называют двоичное число, которое показывает, какая часть IP-адреса узла сети относится к адресу сети, а какая – к адресу узла в этой сети. Адрес сети получается в результате применения поразрядной конъюнкции к заданному адресу узла и его маске. Широковещательным адресом называется специализированный адрес, в котором на месте нулей в маске стоят единицы. Адрес сети и широковещательный адрес не могут быть использованы для адресации сетевых устройств.<br />Сеть задана IP-адресом одного из входящих в неё узлов 146.180.173.153 и сетевой маской 255.192.0.0.<br />Определите наибольший IP-адрес данной сети, который может быть присвоен компьютеру. В ответе укажите сумму числовых значений октетов найденного IP-адреса.<br />Например, если бы найденный адрес был равен 111.22.3.44, то в ответе следовало бы записать 180.</p><div class="src">Досрочная волна 2026 · <a href="https://kompege.ru/task?id=28759" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Модуль ipaddress: сеть, маска, число хостов, двоичная запись адреса.</p></details><details class="answer"><summary>Показать ответ</summary><pre>846</pre></details></article>
+<article class="task" data-id="k23272" data-answer="2059971254" data-type="number"><div class="task-head"><span class="badge">7</span><div class="task-q"><p>В терминологии сетей TCP/IP маской сети называют двоичное число, которое показывает, какая часть IP-адреса узла сети относится к адресу сети, а какая – к адресу узла в этой сети. Адрес сети получается в результате применения поразрядной конъюнкции к заданному адресу узла и его маске.<br />Широковещательным адресом называется специализированный адрес, в котором на месте нулей в маске стоят единицы. Адрес сети и широковещательный адрес не могут быть использованы для адресации сетевых устройств.<br />Сеть задана IP-адресом одного из входящих в неё узлов 205.99.68.249 и сетевой маской 255.255.248.0.<br />Найдите наибольший в данной сети IP-адрес, который может быть назначен компьютеру. В ответе укажите найденный IP-адрес без разделителей.<br /><em>Например</em>, если бы найденный адрес был равен 111.22.3.44, то в ответе следовало бы записать 11122344</p><div class="src">Основная волна 11.06.25 · <a href="https://kompege.ru/task?id=23272" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Модуль ipaddress: сеть, маска, число хостов, двоичная запись адреса.</p></details><details class="answer"><summary>Показать ответ</summary><pre>2059971254</pre></details></article>
+<article class="task" data-id="k23197" data-answer="45172107254" data-type="number"><div class="task-head"><span class="badge">8</span><div class="task-q"><p>В терминологии сетей TCP/IP маской сети называют двоичное число, которое показывает, какая часть IP-адреса узла сети относится к адресу сети, а какая – к адресу узла в этой сети. Адрес сети получается в результате применения поразрядной конъюнкции к заданному адресу узла и его маске.<br />Широковещательным адресом называется специализированный адрес, в котором на месте нулей в маске стоят единицы. Адрес сети и широковещательный адрес не могут быть использованы для адресации сетевых устройств.<br />Сеть задана IP-адресом одного из входящих в неё узлов 45.172.106.203 и сетевой маской 255.255.252.0.<br />Найдите наибольший в данной сети IP-адрес, который может быть назначен компьютеру. В ответе укажите найденный IP-адрес без разделителей.<br /><em>Например</em>, если бы найденный адрес был равен 111.22.3.44, то в ответе следовало бы записать 11122344</p><div class="src">Основная волна 10.06.25 · <a href="https://kompege.ru/task?id=23197" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Модуль ipaddress: сеть, маска, число хостов, двоичная запись адреса.</p></details><details class="answer"><summary>Показать ответ</summary><pre>45172107254</pre></details></article>
+<article class="task" data-id="k20807" data-answer="13003" data-type="number"><div class="task-head"><span class="badge">9</span><div class="task-q"><p>В терминологии сетей ТСР/IP маской сети называют двоичное число, которое показывает, какая часть IP-адреса узла сети относится к адресу сети, а какая - к адресу узла в этой сети. Адрес сети получается в результате применения поразрядной конъюнкции к заданному адресу узла и маске сети.<br />Широковещательным адресом называется специализированный адрес, в котором на месте нулей в маске стоят единицы. Адрес сети и широковещательный адрес не могут быть использованы для адресации сетевых устройств. Сеть задана IP-адресом 172.16.192.0 и маской сети 255.255.192.0.<br />Сколько в этой сети IP-адресов, для которых количество единиц в двоичной записи IP-адреса не кратно 5?<br />В ответе укажите только число.</p><div class="src">Апробация 05.03.25 · <a href="https://kompege.ru/task?id=20807" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Модуль ipaddress: сеть, маска, число хостов, двоичная запись адреса.</p></details><details class="answer"><summary>Показать ответ</summary><pre>13003</pre></details></article>
+<article class="task" data-id="k20902" data-answer="1024" data-type="number"><div class="task-head"><span class="badge">10</span><div class="task-q"><p>В терминологии сетей TCP/IP маской сети называют двоичное число, которое показывает, какая часть IP-адреса узла сети относится к адресу сети, а какая – к адресу узла в этой сети. Адрес сети получается в результате применения поразрядной конъюнкции к заданному адресу узла и маске сети. Широковещательным адресом называется специализированный адрес, в котором на месте нулей в маске стоят единицы. Адрес сети и широковещательный адрес не могут быть использованы для адресации сетевых устройств. </p> <p>Сеть задана IP-адресом 172.16.80.0 и маской сети 255.255.248.0.</p> <p>Сколько в этой сети IP-адресов, для которых количество единиц в двоичной записи IP-адреса не кратно 2?</p> <p>В ответе укажите только число.</p><div class="src">Апробация 05.03.25 · <a href="https://kompege.ru/task?id=20902" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Модуль ipaddress: сеть, маска, число хостов, двоичная запись адреса.</p></details><details class="answer"><summary>Показать ответ</summary><pre>1024</pre></details></article>
+<article class="task" data-id="k21412" data-answer="14316872222" data-type="number"><div class="task-head"><span class="badge">11</span><div class="task-q"><p>В терминологии сетей TCP/IP маской сети называют двоичное число, которое показывает, какая часть IP-адреса узла сети относится к адресу сети, а какая – к адресу узла в этой сети. Адрес сети получается в результате применения поразрядной конъюнкции к заданному адресу узла и маске сети. Широковещательным адресом называется специализированный адрес, в котором на месте нулей в маске стоят единицы. Адрес сети и широковещательный адрес не могут быть использованы для адресации сетевых устройств. <br />Сеть задана IP-адресом одного из входящих в неё узлов 143.168.72.213 и сетевой маской 255.255.255.240.<br />Определите наибольший IP-адрес данной сети, который может быть присвоен компьютеру. В ответе укажите найденный IP-адрес без разделителей.<br />Например, если бы найденный адрес был равен 111.22.3.44, то в ответе следовало бы записать 11122344.</p><div class="src">Досрочная волна 2025 · <a href="https://kompege.ru/task?id=21412" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Модуль ipaddress: сеть, маска, число хостов, двоичная запись адреса.</p></details><details class="answer"><summary>Показать ответ</summary><pre>14316872222</pre></details></article>
+<article class="task" data-id="k17632" data-answer="215766" data-type="number"><div class="task-head"><span class="badge">12</span><div class="task-q"><p>В терминологии сетей TCP/IP маской сети называют двоичное число, которое показывает, какая часть IP-адреса узла сети относится к адресу сети, а какая – к адресу узла в этой сети. Адрес сети получается в результате применения поразрядной конъюнкции к заданному адресу узла и его маске.<br />Сеть задана IP-адресом 112.160.0.0 и сетевой маской 255.240.0.0. <br />Сколько в этой сети IP-адресов, для которых количество единиц в двоичной записи IP-адреса кратно 5?<br />В ответе укажите только число.</p><div class="src">Основная волна 19.06.24 · <a href="https://kompege.ru/task?id=17632" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Модуль ipaddress: сеть, маска, число хостов, двоичная запись адреса.</p></details><details class="answer"><summary>Показать ответ</summary><pre>215766</pre></details></article>
+<article class="task" data-id="k17554" data-answer="699050" data-type="number"><div class="task-head"><span class="badge">13</span><div class="task-q"><p>В терминологии сетей TCP/IP маской сети называют двоичное число, которое показывает, какая часть IP-адреса узла сети относится к адресу сети, а какая – к адресу узла в этой сети. Адрес сети получается в результате применения поразрядной конъюнкции к заданному адресу узла и его маске.<br />Сеть задана IP-адресом 112.160.0.0 и сетевой маской 255.240.0.0. <br />Сколько в этой сети IP-адресов, для которых количество единиц в двоичной записи IP-адреса не кратно 3?<br />В ответе укажите только число.</p><div class="src">Основная волна 08.06.24 · <a href="https://kompege.ru/task?id=17554" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Модуль ipaddress: сеть, маска, число хостов, двоичная запись адреса.</p></details><details class="answer"><summary>Показать ответ</summary><pre>699050</pre></details></article>
+<article class="task" data-id="k17526" data-answer="8192" data-type="number"><div class="task-head"><span class="badge">14</span><div class="task-q"><p>В терминологии сетей TCP/IP маской сети называют двоичное число, которое показывает, какая часть IP-адреса узла сети относится к адресу сети, а какая – к адресу узла в этой сети. Адрес сети получается в результате применения поразрядной конъюнкции к заданному адресу узла и маске сети. <br />Сеть задана IP-адресом 172.16.128.0 и маской сети 255.255.192.0. <br />Сколько в этой сети IP-адресов, для которых количество единиц в двоичной записи IP-адреса не кратно 2? <br />В ответе укажите только число.</p><div class="src">Основная волна 07.06.24 · <a href="https://kompege.ru/task?id=17526" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Модуль ipaddress: сеть, маска, число хостов, двоичная запись адреса.</p></details><details class="answer"><summary>Показать ответ</summary><pre>8192</pre></details></article>
+<article class="task" data-id="k15326" data-answer="10" data-type="number"><div class="task-head"><span class="badge">15</span><div class="task-q"><p>В терминологии сетей TCP/IP маской сети называют двоичное число, которое показывает, какая часть IP-адреса узла сети относится к адресу сети, а какая – к адресу узла в этой сети. Адрес сети получается в результате применения поразрядной конъюнкции к заданному адресу узла и его маске.<br />Сеть задана IP-адресом 105.224.200.224 и сетевой маской 255.255.255.224. Сколько в этой сети IP-адресов, для которых количество единиц в двоичной записи IP-адреса кратно 4? В ответе укажите только число.</p><div class="src">Досрочная волна 2024 · <a href="https://kompege.ru/task?id=15326" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Модуль ipaddress: сеть, маска, число хостов, двоичная запись адреса.</p></details><details class="answer"><summary>Показать ответ</summary><pre>10</pre></details></article>
+</div></main>
+<footer>ЕГЭ-2026 · информатика · задания, решаемые кодом</footer>
 <script>
 function copyCode(btn){
   const code = btn.parentElement.querySelector('code').innerText;
@@ -66,6 +91,120 @@ document.querySelectorAll('a[data-colab]').forEach(a=>{
   a.href = 'https://colab.research.google.com/github/' + user + '/' + repo +
            '/blob/main/templates/' + a.dataset.colab;
 });
+
+/* ---------------- тренажёр ---------------- */
+const SOLVED_KEY = 'ege2026-solved-v1';
+
+function getSolved(){
+  try { return new Set(JSON.parse(localStorage.getItem(SOLVED_KEY) || '[]')); }
+  catch(e){ return new Set(); }
+}
+function setSolved(set){
+  try { localStorage.setItem(SOLVED_KEY, JSON.stringify([...set])); } catch(e){}
+}
+function normAnswer(v, type){
+  v = (v || '').replace(/\u00a0/g, ' ').trim().toLowerCase().replace(/ё/g, 'е');
+  if (type === 'number') {
+    const t = v.replace(/\s+/g, '').replace(',', '.');
+    const m = t.match(/^[+-]?\d+(?:\.\d+)?$/);
+    if (!m) return t;
+    return m[0].replace(/^\+/, '').replace(/^(-?)0+(?=\d)/, '$1')
+               .replace(/\.0*$/, '').replace(/(\.\d*?)0+$/, '$1');
+  }
+  if (type === 'set') {
+    return v.split(/[\n;]+/).map(s => s.trim().replace(/\s+/g, ' '))
+            .filter(Boolean).sort().join(';');
+  }
+  return v.replace(/\s+/g, ' ').replace(/\s*,\s*/g, ',').replace(/\.$/, '');
+}
+function checkTask(btn){
+  const task = btn.closest('.task');
+  const input = task.querySelector('.task-input');
+  const verdict = task.querySelector('.verdict');
+  if (!input.value.trim()) {
+    verdict.textContent = 'Введите ответ';
+    verdict.className = 'verdict ask';
+    input.focus();
+    return;
+  }
+  const type = task.dataset.type || 'text';
+  const got = normAnswer(input.value, type);
+  const ok = task.dataset.answer.split('|')
+    .some(a => normAnswer(a, type) === got);
+  if (ok) {
+    verdict.textContent = 'Верно ✓';
+    verdict.className = 'verdict ok';
+    task.classList.add('solved');
+    input.setAttribute('readonly', '');
+    const s = getSolved(); s.add(task.dataset.id); setSolved(s);
+  } else {
+    verdict.textContent = 'Пока неверно ✗';
+    verdict.className = 'verdict bad';
+    task.classList.add('tried');
+  }
+  refreshProgress();
+}
+function refreshProgress(){
+  const solved = getSolved();
+  document.querySelectorAll('.task').forEach(t => {
+    if (solved.has(t.dataset.id)) {
+      t.classList.add('solved');
+      const i = t.querySelector('.task-input');
+      if (i) i.setAttribute('readonly', '');
+      const v = t.querySelector('.verdict');
+      if (v && !v.textContent) { v.textContent = 'решено ✓'; v.className = 'verdict ok'; }
+    }
+  });
+  document.querySelectorAll('[data-progress]').forEach(p => {
+    const scope = p.dataset.progress === 'all' ? document : (p.closest('main') || document);
+    const tasks = [...scope.querySelectorAll('.task')];
+    const done = tasks.filter(t => solved.has(t.dataset.id)).length;
+    const bar = p.querySelector('.bar i');
+    if (bar) bar.style.width = (tasks.length ? Math.round(done * 100 / tasks.length) : 0) + '%';
+    const txt = p.querySelector('.ptext');
+    if (txt) txt.textContent = 'Решено ' + done + ' из ' + tasks.length;
+  });
+}
+document.addEventListener('click', e => {
+  const btn = e.target.closest('button.check');
+  if (btn) { checkTask(btn); return; }
+  if (e.target.closest('[data-reset]')) {
+    localStorage.removeItem(SOLVED_KEY);
+    document.querySelectorAll('.task').forEach(t => {
+      t.classList.remove('solved', 'tried');
+      const i = t.querySelector('.task-input');
+      if (i) { i.removeAttribute('readonly'); i.value = ''; }
+      const v = t.querySelector('.verdict');
+      if (v) { v.textContent = ''; v.className = 'verdict'; }
+    });
+    refreshProgress();
+  }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.tagName === 'INPUT'
+      && e.target.classList.contains('task-input')) {
+    checkTask(e.target.closest('.task').querySelector('button.check'));
+  }
+});
+refreshProgress();
+
+/* формулы в условиях задач (KaTeX) */
+function renderMath(){
+  if (typeof renderMathInElement !== 'function') return;
+  renderMathInElement(document.body, {
+    delimiters: [
+      {left: '\\[', right: '\\]', display: true},
+      {left: '\\(', right: '\\)', display: false},
+      {left: '$$', right: '$$', display: true}
+    ],
+    throwOnError: false
+  });
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', renderMath);
+} else {
+  renderMath();
+}
 </script>
 </body>
 </html>

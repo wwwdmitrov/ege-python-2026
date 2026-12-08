@@ -4,16 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Задание 8. Перебор слов, чисел и номеров — ЕГЭ-2026, информатика</title>
+<meta name="description" content="Три типа: посчитать слова, посчитать числа, найти номер слова в списке.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top"><div class="wrap">
 <h1>ЕГЭ-2026: задания, решаемые кодом</h1>
-<p>11 шаблонов для 11 класса · Python 3 · открыть и запустить можно прямо в браузере</p>
+<p>11 шаблонов · задачи основной волны 2023–2026, досрочных волн и апробаций с kompege.ru · автопроверка ответов</p>
 </div></header>
-<nav class="main"><div class="wrap"><a href="index.html">Главная</a><a href="task02.html">№ 2</a><a href="task05.html">№ 5</a><a href="task08.html" class='active'>№ 8</a><a href="task13.html">№ 13</a><a href="task14.html">№ 14</a><a href="task15.html">№ 15</a><a href="task16.html">№ 16</a><a href="task17.html">№ 17</a><a href="task19_21.html">№ 19–21</a><a href="task23.html">№ 23</a><a href="task25.html">№ 25</a></div></nav>
+<nav class="main"><div class="wrap"><a href="index.html">Главная</a><a href="practice.html">Тренажёр</a><a href="task02.html">№ 2</a><a href="task05.html">№ 5</a><a href="task08.html" class='active'>№ 8</a><a href="task13.html">№ 13</a><a href="task14.html">№ 14</a><a href="task15.html">№ 15</a><a href="task16.html">№ 16</a><a href="task17.html">№ 17</a><a href="task19_21.html">№ 19–21</a><a href="task23.html">№ 23</a><a href="task25.html">№ 25</a></div></nav>
 <main><h2 style="margin-top:0">Задание 8. Перебор слов, чисел и номеров</h2>
-<p class="small">Три经典-типа: посчитать слова, посчитать числа, найти номер слова в списке.</p>
+<p class="small">Три типа: посчитать слова, посчитать числа, найти номер слова в списке.</p>
 <h2>Идея</h2>
 <ul><li>Слова: вложенные циклы по буквам алфавита.</li><li>Числа: первая цифра не 0 — обязательная проверка <code>s[0] != '0'</code>.</li><li>Номер слова: счётчик увеличивается <b>для каждого</b> слова, а условие проверяется при уже увеличенном счётчике.</li></ul>
 <div class="warn">Буквы в списке идут в <b>алфавитном порядке</b> — он не всегда совпадает с порядком в условии. И следите, чтобы количество букв в списке совпадало с условием.</div>
@@ -41,7 +46,7 @@ for a in &#x27;01234567&#x27;:
 print(cnt)
 
 # В) Номер слова в списке (слова в алфавитном порядке!)
-# alf — последовательность ИЗ УСЛОВИЯ, а не из условия про буквы
+# alf — последовательность из условия задания
 alf = &#x27;АГДИЛНРЯ&#x27;
 cnt = 0
 for a in alf:
@@ -54,8 +59,38 @@ for a in alf:
                         cnt += 1
                         if w[0] != &#x27;Я&#x27; and w.count(&#x27;Д&#x27;) == 3 and cnt % 2 == 0:
                             print(cnt, w)</code></pre></div>
-<a class="colab" data-colab="task08.py" href="#">Открыть в Colab</a><a class="download" href="templates/task08.py" download>Скачать .py</a></main>
-<footer>Шаблоны исправлены · загрузите файл <code>17.txt</code> рядом со скриптом</footer>
+<a class="colab" data-colab="task08.py" href="#">Открыть в Colab</a><a class="download" href="templates/task08.py" download>Скачать .py</a>
+<h2 id="practice">Практика — решите сами</h2>
+<p class="small">Задачи основной волны 2023–2026, досрочных волн и апробаций с kompege.ru. Введите ответ и нажмите «Проверить» — правильность считается сразу в браузере. Есть подсказка, решение и кнопка «Показать ответ». Прогресс сохраняется в браузере.</p>
+<div class="progress" data-progress="page"><span class="bar"><i></i></span><span class="ptext">Решено 0 из 25</span></div>
+<div class="practice">
+<article class="task" data-id="k31146" data-answer="26425" data-type="number"><div class="task-head"><span class="badge">1</span><div class="task-q"><p>Все шестибуквенные слова, составленные из букв П, Л, А, Н, Е. Р, записаны в алфавитном порядке и пронумерованы.<br />Вот начало списка:<br />1. AAAAAA<br />2. AAAAAE<br />3. АААААЛ<br />4. АААААН<br />5. АААААП<br />6. AAAAAP<br />Определите, под каким номером в этом списке стоит последнее слово с нечётным номером, в записи которого не содержится ни одной из букв П или Р и при этом имеется ровно две буквы А и ровно одна буква Н.<br /><em>Примечание.</em> Слово - последовательность идущих подряд букв, не обязательно осмысленная.</p><div class="src">Основная волна 19.06.26 · <a href="https://kompege.ru/task?id=31146" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Вложенные циклы по буквам/цифрам. Для номера слова счётчик увеличивается для каждого слова в алфавитном порядке.</p></details><details class="answer"><summary>Показать ответ</summary><pre>26425</pre></details></article>
+<article class="task" data-id="k31115" data-answer="3924" data-type="number"><div class="task-head"><span class="badge">2</span><div class="task-q"><p>Все пятибуквенные слова, составленные из букв А, К, Ц, Е, Н, Т, записаны в алфавитном порядке и пронумерованы.<br />Вот начало списка:<br />1. AAAAA<br />2. AAAAE<br />3. ААААК<br />4. ААААН<br />5. AAAAT<br />6. ААААЦ<br />Определите, под каким номером в этом списке стоит первое слово с чётным номером, которое не начинается с букв А, Е или К и при этом содержит в своей записи не менее двух букв Ц.<br /><em>Примечание. </em>Слово - последовательность идущих подряд букв, не обязательносмысленная.</p><div class="src">Основная волна 18.06.26 · <a href="https://kompege.ru/task?id=31115" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Вложенные циклы по буквам/цифрам. Для номера слова счётчик увеличивается для каждого слова в алфавитном порядке.</p></details><details class="answer"><summary>Показать ответ</summary><pre>3924</pre></details></article>
+<article class="task" data-id="k27620" data-answer="7525" data-type="number"><div class="task-head"><span class="badge">3</span><div class="task-q"><p>Все пятибуквенные слова, в составе которых могут быть только русские буквы Ц, И, Т, Р, У, С, записаны в алфавитном порядке и пронумерованы.<br />Ниже приведено начало списка.<br />1. ИИИИИ<br />2. ИИИИР<br />3. ИИИИС<br />4. ИИИИТ<br />5. ИИИИУ<br />6. ИИИИЦ<br />7. ИИИРИ<br />...<br />Под каким номером в списке идёт последнее слово, которое содержит ровно две буквы И и не содержит букв Ц, стоящих рядом?<br /><em>Примечание.</em> Слово - последовательность идущих подряд букв, не обязательно осмысленная.</p><div class="src">Апробация 04.03.26 · <a href="https://kompege.ru/task?id=27620" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Вложенные циклы по буквам/цифрам. Для номера слова счётчик увеличивается для каждого слова в алфавитном порядке.</p></details><details class="answer"><summary>Показать ответ</summary><pre>7525</pre></details></article>
+<article class="task" data-id="k27763" data-answer="5100" data-type="number"><div class="task-head"><span class="badge">4</span><div class="task-q"><p>Определите, сколько пятизначных чисел, записанных в семеричной системе счисления, содержат ровно одну цифру 0 и не более двух цифр 1.</p><div class="src">Апробация 04.03.26 · <a href="https://kompege.ru/task?id=27763" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Вложенные циклы по буквам/цифрам. Для номера слова счётчик увеличивается для каждого слова в алфавитном порядке.</p></details><details class="answer"><summary>Показать ответ</summary><pre>5100</pre></details></article>
+<article class="task" data-id="k28754" data-answer="5058" data-type="number"><div class="task-head"><span class="badge">5</span><div class="task-q"><p>Все 5-буквенные слова, составленные из букв А, П, Р, Е, Л, Ь, записаны в алфавитном порядке и пронумерованы.<br />Вот начало списка:<br />1. ААААА<br />2. ААААЕ<br />3. ААААЛ<br />4. ААААП<br />5. ААААР<br />6. ААААЬ<br />…<br />Определите, под каким номером в списке идёт последнее слово с чётным номером, которое не начинается с букв Ь или Р и при этом содержит в своей записи не менее двух букв Л.</p><div class="src">Досрочная волна 2026 · <a href="https://kompege.ru/task?id=28754" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Вложенные циклы по буквам/цифрам. Для номера слова счётчик увеличивается для каждого слова в алфавитном порядке.</p></details><details class="answer"><summary>Показать ответ</summary><pre>5058</pre></details></article>
+<article class="task" data-id="k23267" data-answer="7775" data-type="number"><div class="task-head"><span class="badge">6</span><div class="task-q"><p>Все пятибуквенные слова, составленные из букв С, Т, Р, О, К, А, записаны в алфавитном порядке и пронумерованы.<br />Вот начало списка:<br />1. AAAAA<br />2. ААААК<br />3. ААААО<br />4. AAAAP<br />5. AAAAC<br />6. AAAAT<br />Определите, под каким номером этом списке стоит последнее слово с нечетным номером, которые не начинается с букв А или Л и при этом содержит в своей записи ровно одну букву С.<br /><em>Примечание. </em>Слово - последовательность идущих подряд букв, не обязательно осмысленная.</p><div class="src">Основная волна 11.06.25 · <a href="https://kompege.ru/task?id=23267" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Вложенные циклы по буквам/цифрам. Для номера слова счётчик увеличивается для каждого слова в алфавитном порядке.</p></details><details class="answer"><summary>Показать ответ</summary><pre>7775</pre></details></article>
+<article class="task" data-id="k23192" data-answer="23159" data-type="number"><div class="task-head"><span class="badge">7</span><div class="task-q"><p>Все шестибуквенные слова, составленные из букв Т, Е, О, Р, И, Я, записаны в алфавитном порядке и пронумерованы.<br />Вот начало списка:<br />1. EEEEEE<br />2. ЕЕЕЕЕИ<br />3. EEEEEO<br />4. EEEEEP<br />5. EEEEET<br />6. ЕЕЕЕЕЯ<br />Определите, под каким номером в этом списке стоит последнее слово с нечётным номером, которое не начинается с букв Р, Т или Я и при этом содержит в своей записи не менее двух букв И.<br /><em>Примечание. </em>Слово - последовательность идущих подряд букв, не обязательно осмысленная.</p><div class="src">Основная волна 10.06.25 · <a href="https://kompege.ru/task?id=23192" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Вложенные циклы по буквам/цифрам. Для номера слова счётчик увеличивается для каждого слова в алфавитном порядке.</p></details><details class="answer"><summary>Показать ответ</summary><pre>23159</pre></details></article>
+<article class="task" data-id="k20898" data-answer="5120" data-type="number"><div class="task-head"><span class="badge">8</span><div class="task-q"><p>Определите количество девятеричных пятизначных чисел, в записи которых ровно одна цифра 0, при этом никакая нечётная цифра не стоит рядом с цифрой 0.</p><div class="src">Апробация 05.03.25 · <a href="https://kompege.ru/task?id=20898" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Вложенные циклы по буквам/цифрам. Для номера слова счётчик увеличивается для каждого слова в алфавитном порядке.</p></details><details class="answer"><summary>Показать ответ</summary><pre>5120</pre></details></article>
+<article class="task" data-id="k21407" data-answer="1944" data-type="number"><div class="task-head"><span class="badge">9</span><div class="task-q"><p>Виктор составляет таблицу кодовых слов для передачи сообщений, каждому сообщению соответствует своё кодовое слово. В качестве кодовых слов Виктор использует 5-буквенные слова, в которых могут быть только буквы Д, Г, И, А, Ш, Э, причём слово не должно начинаться с гласной и не должно заканчиваться согласной. Сколько различных кодовых слов может использовать Виктор?</p><div class="src">Досрочная волна 2025 · <a href="https://kompege.ru/task?id=21407" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Вложенные циклы по буквам/цифрам. Для номера слова счётчик увеличивается для каждого слова в алфавитном порядке.</p></details><details class="answer"><summary>Показать ответ</summary><pre>1944</pre></details></article>
+<article class="task" data-id="k17627" data-answer="83175" data-type="number"><div class="task-head"><span class="badge">10</span><div class="task-q"><p>Определите количество 15-ричных пятизначных чисел, в записи которых ровно одна цифра 8 и не менее двух цифр с числовым значением, превышающим 9.</p><div class="src">Основная волна 19.06.24 · <a href="https://kompege.ru/task?id=17627" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Вложенные циклы по буквам/цифрам. Для номера слова счётчик увеличивается для каждого слова в алфавитном порядке.</p></details><details class="answer"><summary>Показать ответ</summary><pre>83175</pre></details></article>
+<article class="task" data-id="k17549" data-answer="2313" data-type="number"><div class="task-head"><span class="badge">11</span><div class="task-q"><p>Все 5-буквенные слова, в составе которых могут быть только буквы Ф, О, К, У, С, записаны в алфавитном порядке и пронумерованы.<br />Вот начало списка:<br />1. ККККК<br />2. ККККО<br />3. ККККС<br />4. ККККУ<br />5. ККККФ<br />…<br />Под каким номером в списке идёт последнее слово, которое не содержит букв Ф и содержит ровно две буквы У?</p><div class="src">Основная волна 08.06.24 · <a href="https://kompege.ru/task?id=17549" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Вложенные циклы по буквам/цифрам. Для номера слова счётчик увеличивается для каждого слова в алфавитном порядке.</p></details><details class="answer"><summary>Показать ответ</summary><pre>2313</pre></details></article>
+<article class="task" data-id="k17521" data-answer="9135" data-type="number"><div class="task-head"><span class="badge">12</span><div class="task-q"><p>Определите количество восьмеричных пятизначных чисел, которые не начинаются с нечётных цифр, не оканчиваются цифрами 2 или 6, а также содержат не более двух цифр 7.</p><div class="src">Основная волна 07.06.24 · <a href="https://kompege.ru/task?id=17521" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Вложенные циклы по буквам/цифрам. Для номера слова счётчик увеличивается для каждого слова в алфавитном порядке.</p></details><details class="answer"><summary>Показать ответ</summary><pre>9135</pre></details></article>
+<article class="task" data-id="k15320" data-answer="131" data-type="number"><div class="task-head"><span class="badge">13</span><div class="task-q"><p>Все 5-буквенные слова, в составе которых могут быть только буквы П, А, Р, У, С, записаны в алфавитном порядке и пронумерованы.<br />Вот начало списка:<br />1. ААААА<br />2. ААААП<br />3. ААААР<br />4. ААААС<br />5. ААААУ<br />6. АААПА<br />…<br />Под каким номером в списке идёт первое слово, которое содержит не более одной буквы У и не содержит букв А, стоящих рядом?</p><div class="src">Досрочная волна 2024 · <a href="https://kompege.ru/task?id=15320" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Вложенные циклы по буквам/цифрам. Для номера слова счётчик увеличивается для каждого слова в алфавитном порядке.</p></details><details class="answer"><summary>Показать ответ</summary><pre>131</pre></details></article>
+<article class="task" data-id="k9831" data-answer="840" data-type="number"><div class="task-head"><span class="badge">14</span><div class="task-q"><p>Сколько существует шестнадцатеричных трёхзначных чисел, в которых все цифры различны и никакие две чётные или&nbsp;две нечётные цифры не стоят рядом?</p><div class="src">Основная волна 27.06.23 · <a href="https://kompege.ru/task?id=9831" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Вложенные циклы по буквам/цифрам. Для номера слова счётчик увеличивается для каждого слова в алфавитном порядке.</p></details><details class="answer"><summary>Показать ответ</summary><pre>840</pre></details></article>
+<article class="task" data-id="k9777" data-answer="58979" data-type="number"><div class="task-head"><span class="badge">15</span><div class="task-q"><p>Все пятибуквенные слова, составленные из букв К, О, М, П, Ь, Ю, Т, Е, Р, записаны в алфавитном порядке&nbsp;и пронумерованы.<br>Вот начало списка:</p> <p>1. ЕЕЕЕЕ<br>2. ЕЕЕЕК<br>3. ЕЕЕЕМ<br>4. ЕЕЕЕО<br>5. ЕЕЕЕП<br>6. ЕЕЕЕР<br>7. ЕЕЕЕТ<br>8. ЕЕЕЕЬ</p> <p>Под каким номером в списке стоит последнее слово с нечётным номером, которое не начинается с буквы Ь и содержит&nbsp;ровно две буквы К?</p><div class="src">Основная волна 20.06.23 · <a href="https://kompege.ru/task?id=9777" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Вложенные циклы по буквам/цифрам. Для номера слова счётчик увеличивается для каждого слова в алфавитном порядке.</p></details><details class="answer"><summary>Показать ответ</summary><pre>58979</pre></details></article>
+<article class="task" data-id="k9739" data-answer="100810" data-type="number"><div class="task-head"><span class="badge">16</span><div class="task-q"><p>Все шестибуквенные слова, составленные из букв М, А, Н, Г, У, С, Т, записаны в алфавитном порядке и пронумерованы.<br>Вот начало начало списка:<br>1. АААААА<br>2. АААААГ<br>3. АААААМ<br>4. АААААН<br>5. АААААС<br>6. АААААТ<br>7. АААААУ<br>&hellip;<br>Под каким номером в списке стоит последнее слово, которое не начинается с буквы У, содержит только две буквы М и не&nbsp;более одной буквы Г.</p><div class="src">Основная волна 19.06.23 · <a href="https://kompege.ru/task?id=9739" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Вложенные циклы по буквам/цифрам. Для номера слова счётчик увеличивается для каждого слова в алфавитном порядке.</p></details><details class="answer"><summary>Показать ответ</summary><pre>100810</pre></details></article>
+<article class="task" data-id="k8496" data-answer="4821" data-type="number"><div class="task-head"><span class="badge">17</span><div class="task-q"><p>Все шестибуквенные слова, составленные из букв А, В, О, Р, Т, записаны в алфавитном порядке и пронумерованы&nbsp;начиная с 1.<br>Ниже приведено начало списка.<br>1. АААААА<br>2. АААААВ<br>3. АААААО<br>4. АААААР<br>5. АААААТ<br>6. ААААВА<br>&hellip;<br>Под каким номером стоит слово ВОРОТА?</p><div class="src">Апробация 17.05 · <a href="https://kompege.ru/task?id=8496" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Вложенные циклы по буквам/цифрам. Для номера слова счётчик увеличивается для каждого слова в алфавитном порядке.</p></details><details class="answer"><summary>Показать ответ</summary><pre>4821</pre></details></article>
+<article class="task" data-id="k1216" data-answer="5625" data-type="number"><div class="task-head"><span class="badge">18</span><div class="task-q"><p>Определите количество шестизначных чисел в пятеричной системе счисления, которые не оканчиваются цифрами 3 и 4 и не начинаются с цифры 1.</p><div class="src">Апробация 27.04 · <a href="https://kompege.ru/task?id=1216" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Вложенные циклы по буквам/цифрам. Для номера слова счётчик увеличивается для каждого слова в алфавитном порядке.</p></details><details class="answer"><summary>Показать ответ</summary><pre>5625</pre></details></article>
+<article class="task" data-id="k1191" data-answer="458752" data-type="number"><div class="task-head"><span class="badge">19</span><div class="task-q"><p>Определите количество пятизначных чисел в шестнадцатеричной системе счисления, которые не оканчиваются чётными цифрами и не начинаются с цифры 1.</p><div class="src">Апробация 24.04 · <a href="https://kompege.ru/task?id=1191" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Вложенные циклы по буквам/цифрам. Для номера слова счётчик увеличивается для каждого слова в алфавитном порядке.</p></details><details class="answer"><summary>Показать ответ</summary><pre>458752</pre></details></article>
+<article class="task" data-id="k6743" data-answer="2990" data-type="number"><div class="task-head"><span class="badge">20</span><div class="task-q"><p>Все пятибуквенные слова, в составе которых могут быть только русские буквы С, О, Й, К, А, записаны в алфавитном порядке и пронумерованы начиная с 1.</p><p><br></p><p>Ниже приведено начало списка.</p><p><br></p><p>1. ААААА</p><p>2. ААААЙ</p><p>3. ААААК</p><p>4. ААААО</p><p>5. ААААС</p><p>6. АААЙА</p><p>...</p><p><br></p><p>Под каким номером в списке идёт последнее слово, которое содержит не более одной буквы О и не содержит букв С, стоящих рядом?</p><div class="src">Апробация 10.03.23 · <a href="https://kompege.ru/task?id=6743" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Вложенные циклы по буквам/цифрам. Для номера слова счётчик увеличивается для каждого слова в алфавитном порядке.</p></details><details class="answer"><summary>Показать ответ</summary><pre>2990</pre></details></article>
+<article class="task" data-id="k7587" data-answer="251" data-type="number"><div class="task-head"><span class="badge">21</span><div class="task-q"><p>Все четырехбуквенные слова, в составе которых могут быть только русские буквы А, В, Л, О, Р записаны в алфавитном порядке и пронумерованы начиная с 1. Ниже приведено начало списка. </p><p>1. АААА </p><p>2. АААВ </p><p>3. АААЛ </p><p>4. АААО </p><p>5. АААР </p><p>6. ААВА </p><p>Под каким номером идет первое слово, начинающееся на Л?</p><div class="src">Досрочная волна 2023 · <a href="https://kompege.ru/task?id=7587" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Вложенные циклы по буквам/цифрам. Для номера слова счётчик увеличивается для каждого слова в алфавитном порядке.</p></details><details class="answer"><summary>Показать ответ</summary><pre>251</pre></details></article>
+<article class="task" data-id="k7610" data-answer="1945" data-type="number"><div class="task-head"><span class="badge">22</span><div class="task-q"><p>Все пятибуквенные слова, в составе которых могут быть только русские буквы А, К, Л, М, Н, Я, записаны в алфавитном порядке и пронумерованы начиная с 1.</p><p>Ниже приведено начало списка.</p><p>1.&nbsp;ААААА</p><p>2.&nbsp;ААААК</p><p>3.&nbsp;ААААЛ</p><p>4.&nbsp;ААААМ</p><p>5.&nbsp;ААААН</p><p>6.&nbsp;ААААЯ</p><p>7.&nbsp;АААКА</p><p>…</p><p>Под каким номером в списке идёт первое слово, которое начинается на буквы КМ?</p><div class="src">Досрочная волна 2023 · <a href="https://kompege.ru/task?id=7610" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Вложенные циклы по буквам/цифрам. Для номера слова счётчик увеличивается для каждого слова в алфавитном порядке.</p></details><details class="answer"><summary>Показать ответ</summary><pre>1945</pre></details></article>
+<article class="task" data-id="k3214" data-answer="2527" data-type="number"><div class="task-head"><span class="badge">23</span><div class="task-q"><p>Петя составляет слова из слова ПАРУС и записывает их в алфавитном порядке в список. Вот начало списка</p> <p>1.&nbsp;&nbsp;ААААА<br>2.&nbsp;&nbsp;ААААП<br>3.&nbsp;&nbsp;ААААР<br>4.&nbsp;&nbsp;ААААС<br>5.&nbsp;&nbsp;ААААУ<br>6.&nbsp;&nbsp;АААПА</p> <p>Под каким номером идет первое слово в списке, начинающегося на У, в котором две буквы А не стоят рядом?</p><div class="src">Досрочный этап 2022 · <a href="https://kompege.ru/task?id=3214" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Вложенные циклы по буквам/цифрам. Для номера слова счётчик увеличивается для каждого слова в алфавитном порядке.</p></details><details class="answer"><summary>Показать ответ</summary><pre>2527</pre></details></article>
+<article class="task" data-id="k3570" data-answer="519" data-type="number"><div class="task-head"><span class="badge">24</span><div class="task-q"><p>Все пятибуквенные слова, в составе которых могут быть только русские буквы С, О, Л, Н, Ц, Е, записаны в алфавитном порядке и пронумерованы начиная с 1.</p><p>Ниже приведено начало списка.</p><p>1. ЕЕЕЕЕ</p><p>2. ЕЕЕЕЛ</p><p>3. ЕЕЕЕН</p><p>4. ЕЕЕЕО</p><p>5. ЕЕЕЕС</p><p>6. ЕЕЕЕЦ</p><p>7. ЕЕЕЛЕ</p><p>...</p><p>Под каким номером в списке идёт первое слово, которое содержит не более 1 буквы Е и не содержит букв Л?</p><div class="src">Апробация 27.04.2022 · <a href="https://kompege.ru/task?id=3570" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Вложенные циклы по буквам/цифрам. Для номера слова счётчик увеличивается для каждого слова в алфавитном порядке.</p></details><details class="answer"><summary>Показать ответ</summary><pre>519</pre></details></article>
+<article class="task" data-id="k2928" data-answer="466456" data-type="number"><div class="task-head"><span class="badge">25</span><div class="task-q"><p>Определите количество семизначных чисел, записанных в семеричной системе счисления, учитывая, что числа не могут начинаться с цифр 3 и 5 и не должны содержать сочетания цифр 22 и 44 одновременно.</p><div class="src">Апробация 19.02.2022 · <a href="https://kompege.ru/task?id=2928" target="_blank" rel="noopener">задача на kompege.ru</a></div></div></div><div class="task-row"><input class="task-input" type="text" inputmode="numeric" placeholder="Ответ" autocomplete="off" spellcheck="false" aria-label="Ответ"><button class="check" type="button">Проверить</button><span class="verdict" aria-live="polite"></span></div><details class="hint"><summary>Подсказка</summary><p>Вложенные циклы по буквам/цифрам. Для номера слова счётчик увеличивается для каждого слова в алфавитном порядке.</p></details><details class="answer"><summary>Показать ответ</summary><pre>466456</pre></details></article>
+</div></main>
+<footer>ЕГЭ-2026 · информатика · задания, решаемые кодом</footer>
 <script>
 function copyCode(btn){
   const code = btn.parentElement.querySelector('code').innerText;
@@ -81,6 +116,120 @@ document.querySelectorAll('a[data-colab]').forEach(a=>{
   a.href = 'https://colab.research.google.com/github/' + user + '/' + repo +
            '/blob/main/templates/' + a.dataset.colab;
 });
+
+/* ---------------- тренажёр ---------------- */
+const SOLVED_KEY = 'ege2026-solved-v1';
+
+function getSolved(){
+  try { return new Set(JSON.parse(localStorage.getItem(SOLVED_KEY) || '[]')); }
+  catch(e){ return new Set(); }
+}
+function setSolved(set){
+  try { localStorage.setItem(SOLVED_KEY, JSON.stringify([...set])); } catch(e){}
+}
+function normAnswer(v, type){
+  v = (v || '').replace(/\u00a0/g, ' ').trim().toLowerCase().replace(/ё/g, 'е');
+  if (type === 'number') {
+    const t = v.replace(/\s+/g, '').replace(',', '.');
+    const m = t.match(/^[+-]?\d+(?:\.\d+)?$/);
+    if (!m) return t;
+    return m[0].replace(/^\+/, '').replace(/^(-?)0+(?=\d)/, '$1')
+               .replace(/\.0*$/, '').replace(/(\.\d*?)0+$/, '$1');
+  }
+  if (type === 'set') {
+    return v.split(/[\n;]+/).map(s => s.trim().replace(/\s+/g, ' '))
+            .filter(Boolean).sort().join(';');
+  }
+  return v.replace(/\s+/g, ' ').replace(/\s*,\s*/g, ',').replace(/\.$/, '');
+}
+function checkTask(btn){
+  const task = btn.closest('.task');
+  const input = task.querySelector('.task-input');
+  const verdict = task.querySelector('.verdict');
+  if (!input.value.trim()) {
+    verdict.textContent = 'Введите ответ';
+    verdict.className = 'verdict ask';
+    input.focus();
+    return;
+  }
+  const type = task.dataset.type || 'text';
+  const got = normAnswer(input.value, type);
+  const ok = task.dataset.answer.split('|')
+    .some(a => normAnswer(a, type) === got);
+  if (ok) {
+    verdict.textContent = 'Верно ✓';
+    verdict.className = 'verdict ok';
+    task.classList.add('solved');
+    input.setAttribute('readonly', '');
+    const s = getSolved(); s.add(task.dataset.id); setSolved(s);
+  } else {
+    verdict.textContent = 'Пока неверно ✗';
+    verdict.className = 'verdict bad';
+    task.classList.add('tried');
+  }
+  refreshProgress();
+}
+function refreshProgress(){
+  const solved = getSolved();
+  document.querySelectorAll('.task').forEach(t => {
+    if (solved.has(t.dataset.id)) {
+      t.classList.add('solved');
+      const i = t.querySelector('.task-input');
+      if (i) i.setAttribute('readonly', '');
+      const v = t.querySelector('.verdict');
+      if (v && !v.textContent) { v.textContent = 'решено ✓'; v.className = 'verdict ok'; }
+    }
+  });
+  document.querySelectorAll('[data-progress]').forEach(p => {
+    const scope = p.dataset.progress === 'all' ? document : (p.closest('main') || document);
+    const tasks = [...scope.querySelectorAll('.task')];
+    const done = tasks.filter(t => solved.has(t.dataset.id)).length;
+    const bar = p.querySelector('.bar i');
+    if (bar) bar.style.width = (tasks.length ? Math.round(done * 100 / tasks.length) : 0) + '%';
+    const txt = p.querySelector('.ptext');
+    if (txt) txt.textContent = 'Решено ' + done + ' из ' + tasks.length;
+  });
+}
+document.addEventListener('click', e => {
+  const btn = e.target.closest('button.check');
+  if (btn) { checkTask(btn); return; }
+  if (e.target.closest('[data-reset]')) {
+    localStorage.removeItem(SOLVED_KEY);
+    document.querySelectorAll('.task').forEach(t => {
+      t.classList.remove('solved', 'tried');
+      const i = t.querySelector('.task-input');
+      if (i) { i.removeAttribute('readonly'); i.value = ''; }
+      const v = t.querySelector('.verdict');
+      if (v) { v.textContent = ''; v.className = 'verdict'; }
+    });
+    refreshProgress();
+  }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.tagName === 'INPUT'
+      && e.target.classList.contains('task-input')) {
+    checkTask(e.target.closest('.task').querySelector('button.check'));
+  }
+});
+refreshProgress();
+
+/* формулы в условиях задач (KaTeX) */
+function renderMath(){
+  if (typeof renderMathInElement !== 'function') return;
+  renderMathInElement(document.body, {
+    delimiters: [
+      {left: '\\[', right: '\\]', display: true},
+      {left: '\\(', right: '\\)', display: false},
+      {left: '$$', right: '$$', display: true}
+    ],
+    throwOnError: false
+  });
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', renderMath);
+} else {
+  renderMath();
+}
 </script>
 </body>
 </html>

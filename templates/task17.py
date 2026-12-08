@@ -1,4 +1,4 @@
-# Задание 17. Тройки подряд в файле (ИСПРАВЛЕННЫЙ шаблон)
+# Задание 17. Тройки подряд в файле
 with open('17.txt') as f:
     a = [int(s) for s in f]
 
@@ -9,8 +9,8 @@ maxn = max((abs(x) for x in a if 9999 < abs(x) < 100000 and abs(x) % 10 == 3),
 
 ans = []
 for i in range(len(a) - 2):
-    t = a[i:i + 3]                       # ТРИ подряд, а не a[i] и a[i-1]
+    t = a[i:i + 3]
     if any(abs(x) % 10 == 3 for x in t) and sum(t) <= maxn:
         ans.append(sum(t))
 
-print(len(ans), max(ans) if ans else 0)  # защита от пустого списка
+print(len(ans), max(ans) if ans else 0)

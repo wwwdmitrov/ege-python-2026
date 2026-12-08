@@ -38,3 +38,59 @@ margin:12px 0;border-radius:0 8px 8px 0}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
 code{background:#eef2f5;padding:1px 5px;border-radius:4px;font-size:.93em}
 .codebox code{background:none;padding:0}
+/* --- тренажёр --- */
+.task-q{overflow-x:auto}
+.task-q table{border-collapse:collapse;margin:10px 0;font-size:14px;max-width:100%}
+.task-q td,.task-q th{border:1px solid #b9c8d0;padding:3px 8px;text-align:center}
+.task-q img{max-width:100%}
+.task-q .katex{font-size:1.02em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.src{font-size:12.5px;color:var(--muted);margin-top:10px}
+.src a{color:var(--muted);text-decoration:underline}
+details.answer{margin:8px 0 0 40px;font-size:14.5px}
+details.answer summary{cursor:pointer;color:var(--accent);font-size:14px}
+details.answer pre{background:#f1f5f8;border:1px solid var(--line);border-radius:8px;
+padding:10px 12px;margin:8px 0 0;white-space:pre-wrap;font-size:13.5px}
+details.rules{background:#f4f8fa;border:1px solid var(--line);border-radius:8px;
+padding:8px 12px;margin:0 0 10px;font-size:14px}
+details.rules summary{cursor:pointer;color:var(--accent);font-size:13.5px;font-weight:600}
+details.rules div{margin-top:8px;line-height:1.55}
+.task-q details.rules{max-width:100%}
+.file-line .download{margin:0 8px 8px 0}
+.progress{display:flex;align-items:center;gap:12px;margin:10px 0 18px;font-size:13.5px;color:var(--muted);flex-wrap:wrap}
+.progress .bar{flex:1 1 180px;max-width:340px;height:8px;background:#dde6ea;border-radius:99px;overflow:hidden}
+.progress .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#14a3a7,#0f6f7d);transition:width .3s}
+.task{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;
+margin:14px 0;box-shadow:var(--shadow)}
+.task.solved{border-color:#8fcfae;background:#f4fbf7}
+.task-head{display:flex;gap:12px;align-items:flex-start}
+.badge{flex:0 0 28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;
+display:grid;place-items:center;font-size:14px;font-weight:600}
+.task.solved .badge{background:#1a7f5a}
+.task-q{font-size:15.5px;padding-top:2px}
+.task-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 2px 40px}
+.task-input{flex:1 1 170px;max-width:300px;padding:8px 11px;border:1px solid #b9c8d0;border-radius:8px;
+font-size:15px;font-family:inherit;color:inherit;background:#fff}
+.task-input:focus{outline:2px solid var(--accent2);outline-offset:1px}
+.task-input[readonly]{background:#eef7f2;color:#1a7f5a}
+textarea.task-input{max-width:440px;min-height:112px;resize:vertical;
+font-family:Consolas,"Courier New",monospace;font-size:13.5px;line-height:1.55}
+button.check{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:9px 16px;
+font-size:14px;cursor:pointer;font-family:inherit}
+button.check:hover{background:#0b5a66}
+.verdict{font-size:14px;font-weight:600;min-height:1em}
+.verdict.ok{color:#1a7f5a}.verdict.bad{color:#c0392b}.verdict.ask{color:#b07300}
+.task details{margin:8px 0 0 40px;font-size:14.5px}
+.task details summary{cursor:pointer;color:var(--accent);font-size:14px}
+.task details[open] summary{margin-bottom:8px}
+.task details p{margin:6px 0}
+.task .sol pre{background:var(--code);color:#e8f4f6;padding:14px;border-radius:8px;
+overflow-x:auto;font-size:13px;line-height:1.5;margin:8px 0 0}
+.task .sol code{background:none;color:inherit;font-family:Consolas,"Courier New",monospace;white-space:pre}
+.reset{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 14px;
+font-size:14px;cursor:pointer;font-family:inherit;color:var(--muted)}
+.reset:hover{border-color:#c0392b;color:#c0392b}
+.topic-link{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+@media print{nav.main,.progress,button,.copy,.colab,.download,footer,.task details,.badge{display:none}
+ .task{break-inside:avoid;box-shadow:none}.codebox{background:#fff;border:1px solid #ccc}
+ .codebox pre{color:#000}}
