@@ -19,7 +19,8 @@
 - `index.html` — главная
 - `practice.html` — тренажёр со всеми задачами
 - `task*.html` — страницы по заданиям
-- `templates/*.py` — готовые файлы для скачивания и Colab
+- `templates/*.py` — готовые файлы для скачивания
+- `templates/*.ipynb` — блокноты для открытия в Colab
 - `kompege_tasks.json` — банк задач
 - `files/` — данные для задания 17
 - `style.css` — оформление

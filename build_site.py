@@ -2,12 +2,13 @@
 """Генератор статического сайта «ЕГЭ-2026: задания, решаемые кодом».
 
 Запуск: python build_site.py
-Результат: index.html, style.css, task*.html, .nojekyll, templates/*.py
+Результат: index.html, style.css, task*.html, .nojekyll, templates/*.py и *.ipynb
 Ссылки на Colab собираются JavaScript'ом из адреса страницы,
 поэтому после загрузки на GitHub ничего править вручную не нужно.
 """
 from pathlib import Path
 from html import escape
+import json
 
 from practice import PRACTICE, write_files
 
@@ -846,11 +847,35 @@ def build_body(key):
                 f"<pre><code>{escape(code)}</code></pre></div>"
             )
             parts.append(
-                f'<a class="colab" data-colab="{val}.py" href="#">Открыть в Colab</a>'
+                f'<a class="colab" data-colab="{val}.ipynb" href="#">Открыть в Colab</a>'
                 f'<a class="download" href="templates/{val}.py" download>Скачать .py</a>'
             )
     parts.append(practice_section(key))
     return "\n".join(parts)
+
+
+def make_notebook(name, code):
+    """Блокнот Colab с тем же кодом, что в шаблоне .py."""
+    title = CONTENT[name][0]
+    note = f"# {title}\n\nЗапустите ячейку ниже.\n"
+    if name == "task17":
+        note += ("\nПеред запуском загрузите файл `17.txt` "
+                 "в Colab: левое меню «Файлы» → загрузить.\n")
+    return {
+        "nbformat": 4,
+        "nbformat_minor": 5,
+        "metadata": {
+            "colab": {"name": f"{name}.ipynb", "provenance": []},
+            "kernelspec": {"name": "python3", "display_name": "Python 3"},
+            "language_info": {"name": "python"},
+        },
+        "cells": [
+            {"cell_type": "markdown", "metadata": {},
+             "source": note.splitlines(keepends=True)},
+            {"cell_type": "code", "execution_count": None, "metadata": {},
+             "outputs": [], "source": code.splitlines(keepends=True)},
+        ],
+    }
 
 
 for key in CONTENT:
@@ -867,6 +892,9 @@ write_files()
 
 for name, code in CODE.items():
     (ROOT / "templates" / f"{name}.py").write_text(code + "\n", encoding="utf-8")
+    nb = make_notebook(name, code)
+    (ROOT / "templates" / f"{name}.ipynb").write_text(
+        json.dumps(nb, ensure_ascii=False, indent=1), encoding="utf-8")
 
 (ROOT / "style.css").write_text(CSS, encoding="utf-8")
 (ROOT / ".nojekyll").write_text("", encoding="utf-8")
@@ -894,7 +922,8 @@ for name, code in CODE.items():
     "- `index.html` — главная\n"
     "- `practice.html` — тренажёр со всеми задачами\n"
     "- `task*.html` — страницы по заданиям\n"
-    "- `templates/*.py` — готовые файлы для скачивания и Colab\n"
+    "- `templates/*.py` — готовые файлы для скачивания\n"
+    "- `templates/*.ipynb` — блокноты для открытия в Colab\n"
     "- `kompege_tasks.json` — банк задач\n"
     "- `files/` — данные для задания 17\n"
     "- `style.css` — оформление\n\n"
